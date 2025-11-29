@@ -1,8 +1,20 @@
 vim.g.mapleader = " "
 
 -- vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
-vim.keymap.set("n", "-", vim.cmd.Ex)
+-- vim.keymap.set("n", "-", vim.cmd.Ex)
 --  :Ex, :Sex, :Vex
+--
+
+vim.keymap.set("n", "-", "<cmd>Yazi<CR>", { desc = "Yazi File Manager" })
+vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle reveal left<CR>", { desc = "Neotree File Explorer" })
+vim.keymap.set(
+	"n",
+	"<leader>`",
+	"<cmd>Neotree float filesystem reveal<CR>",
+	{ desc = "Neotree File Explorer - Filesystem" }
+)
+vim.keymap.set("n", "<leader><tab>", "<cmd>Neotree float buffers<CR>", { desc = "Neotree File Explorer - Buffers" })
+vim.keymap.set("n", "<leader>gt", "<cmd>Neotree float git_status<CR>", { desc = "Neotree File Explorer - Git Status" })
 
 vim.keymap.set("n", "<C-Left>", "<C-w>h", { desc = "Window left" })
 vim.keymap.set("n", "<C-Right>", "<C-w>l", { desc = "Window right" })

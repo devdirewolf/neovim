@@ -7,7 +7,6 @@ local lualine_config = require("direvim.custom.lualine")
 local direvim_group = vim.api.nvim_create_augroup("Direvim", {})
 local yank_group = vim.api.nvim_create_augroup("HighlightYank", {})
 
-
 -------------------------------------------------------
 -- 🧹 Auto-remove trailing whitespace before saving
 -------------------------------------------------------
@@ -76,11 +75,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(e)
 		local opts = { buffer = e.buf }
 		local client = vim.lsp.get_client_by_id(e.data.client_id)
-    
-		-- Enable builtin completion
-		if client:supports_method('textDocument/completion') then
-			vim.lsp.completion.enable(true, client.id, e.buf, { autotrigger = true })
-		end
+
+		-- -- Enable builtin completion
+		-- if client:supports_method('textDocument/completion') then
+		-- 	vim.lsp.completion.enable(true, client.id, e.buf, { autotrigger = true })
+		-- end
 
 		-- Show Documentation
 		vim.keymap.set("n", "K", function()
@@ -168,7 +167,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	end,
 })
 
-
 -- Copy absolute file path with line number
 vim.api.nvim_create_user_command("CopyFullPath", function()
 	local absolute_path = vim.fn.expand("%:p")
@@ -179,7 +177,6 @@ vim.api.nvim_create_user_command("CopyFullPath", function()
 	vim.fn.setreg("*", output)
 	vim.notify("Copied to clipboard: " .. output, vim.log.levels.INFO)
 end, {})
-
 
 -- Copy project-relative file path with line number
 vim.api.nvim_create_user_command("CopyProjectPath", function()
@@ -202,7 +199,6 @@ vim.api.nvim_create_user_command("CopyProjectPath", function()
 		vim.cmd("CopyFullPath")
 	end
 end, {})
-
 
 -- Enable Inlay Hints (Rust)
 vim.api.nvim_create_user_command("InlayHintToggle", function()
